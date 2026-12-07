@@ -2,7 +2,18 @@
 
 Runbook for one personal wardrobe. Target: Oracle A1 ARM VM, Docker Compose, Cloudflare Tunnel, Cloudflare Access.
 
-Replace `wardrobe.example.com` with your real domain everywhere.
+Domain: `wardrobe.smartassistant.dev`.
+
+## 0. Domain to Cloudflare
+
+Domain now live on Namecheap nameservers and point to a parking page. App need Cloudflare zone.
+
+1. Cloudflare dashboard, Add a site, `smartassistant.dev`, Free plan.
+2. Cloudflare give two nameservers, like `xxx.ns.cloudflare.com`.
+3. Namecheap: Domain List, Manage, Nameservers, Custom DNS, paste both Cloudflare nameservers.
+4. Wait until Cloudflare say Active. Usually 5 to 30 minutes.
+5. Check imported DNS. Domain use Namecheap email forwarding now. Cloudflare import should copy 5 MX records `eforward1` to `eforward5.registrar-servers.com` and TXT record `v=spf1 include:spf.efwd.registrar-servers.com ~all`. If missing, add by hand, or email forwarding stop.
+6. Parking A record and `www` parking CNAME can stay for now. Remove later if not needed.
 
 ## 1. Make VM
 
@@ -99,8 +110,8 @@ POSTGRES_PASSWORD=paste-postgres-secret
 POSTGRES_DB=wardrobe
 SECRET_KEY=paste-secret-key
 NEXTAUTH_SECRET=paste-nextauth-secret
-NEXTAUTH_URL=https://wardrobe.example.com
-APP_URL=https://wardrobe.example.com
+NEXTAUTH_URL=https://wardrobe.smartassistant.dev
+APP_URL=https://wardrobe.smartassistant.dev
 AI_BASE_URL=http://host.docker.internal:11434/v1
 AI_API_KEY=not-needed
 AI_VISION_MODEL=gemma3:latest
@@ -128,7 +139,7 @@ Google Cloud Console:
 - Create project, or pick one.
 - APIs and Services, OAuth consent screen. External is fine. Add your Google address as test user, or publish the app.
 - Credentials, Create credentials, OAuth client ID, Web application.
-- Authorized redirect URI: `https://wardrobe.example.com/api/auth/callback/oidc`
+- Authorized redirect URI: `https://wardrobe.smartassistant.dev/api/auth/callback/oidc`
 - Copy client ID and client secret into `.env`.
 
 If Google setup is too much, other option is app dev login behind Cloudflare Access. It needs `DEV_MODE=true` passed to frontend and it has no password. Only do that when Access policy is strict.
@@ -158,7 +169,7 @@ Cloudflare Zero Trust dashboard:
 - Networks, Tunnels, Create a tunnel, Cloudflared.
 - Copy the install command with the token.
 - Run it on the VM. It installs `cloudflared` as a service.
-- Add public hostname: `wardrobe.example.com`, service `http://localhost:8080`.
+- Add public hostname: `wardrobe.smartassistant.dev`, service `http://localhost:8080`.
 
 DNS record is made for you.
 
@@ -167,12 +178,12 @@ DNS record is made for you.
 Zero Trust dashboard:
 
 - Access, Applications, Add an application, Self hosted.
-- Domain: `wardrobe.example.com`.
+- Domain: `wardrobe.smartassistant.dev`.
 - Policy: Allow, Emails, your email address.
 - Session duration: 1 week or more.
 - Login method: One time PIN is enough, or Google.
 
-Now open `https://wardrobe.example.com`.
+Now open `https://wardrobe.smartassistant.dev`.
 
 Flow: Cloudflare Access PIN, then app SSO button, then Google. After login, finish onboarding.
 
