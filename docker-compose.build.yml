@@ -1,0 +1,28 @@
+# Build this fork on the host instead of pulling the upstream images.
+#
+# Use together with the production stack:
+#   docker compose -f docker-compose.prod.yml -f docker-compose.build.yml build
+#   docker compose -f docker-compose.prod.yml -f docker-compose.build.yml up -d
+#
+# The local tags keep the fork's images apart from the published ghcr.io ones.
+
+services:
+  backend:
+    image: wardrowbe-backend:local
+    pull_policy: build
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+  worker:
+    image: wardrowbe-backend:local
+
+  image-worker:
+    image: wardrowbe-backend:local
+
+  frontend:
+    image: wardrowbe-frontend:local
+    pull_policy: build
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
