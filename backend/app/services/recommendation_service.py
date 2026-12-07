@@ -49,6 +49,7 @@ from app.utils.clothing import (
     missing_regions,
     remove_legwear,
 )
+from app.utils.color_profile import prompt_lines as color_prompt_lines
 from app.utils.errors import Coded, CodedValueError
 from app.utils.garment_vocabulary import render_outfit_prompt
 from app.utils.preference_defaults import (
@@ -103,6 +104,7 @@ def suggestion_context(
     time_of_day: TimeOfDay,
     preferences: UserPreference | None,
     body_measurements: dict | None,
+    color_profile: dict | None = None,
 ) -> dict:
     return {
         "temps": [weather.temperature, weather.feels_like, *(scoring_temp_range(weather) or ())],
@@ -113,6 +115,9 @@ def suggestion_context(
         # A digest, so that personal measurements are not copied into Redis.
         "body_measurements": hashlib.sha256(
             json.dumps(body_measurements, sort_keys=True).encode()
+        ).hexdigest(),
+        "color_profile": hashlib.sha256(
+            json.dumps(color_profile, sort_keys=True).encode()
         ).hexdigest(),
     }
 
@@ -440,6 +445,7 @@ class RecommendationService:
         number_map: dict[int, UUID] | None = None,
         occasion: str | None = None,
         body_measurements: dict | None = None,
+        color_profile: dict | None = None,
     ) -> str:
         lines = []
 
@@ -468,6 +474,8 @@ class RecommendationService:
                 body_parts.append(f"shoe size {m['shoe_size']}")
             if body_parts:
                 lines.append(f"- Body: {', '.join(body_parts)}")
+
+        lines.extend(color_prompt_lines(color_profile))
 
         if preferences:
             if preferences.color_favorites:
@@ -826,7 +834,11 @@ class RecommendationService:
         preferences = user.preferences
         drop_legwear = stays_above_hot_threshold(weather, preferences)
         context = suggestion_context(
-            weather, time_of_day, preferences, getattr(user, "body_measurements", None)
+            weather,
+            time_of_day,
+            preferences,
+            getattr(user, "body_measurements", None),
+            getattr(user, "color_profile", None),
         )
 
         ai_endpoints = None
@@ -969,6 +981,7 @@ class RecommendationService:
             number_map,
             occasion=occasion,
             body_measurements=getattr(user, "body_measurements", None),
+            color_profile=getattr(user, "color_profile", None),
         )
 
         prompt = RECOMMENDATION_PROMPT.format(

@@ -68,6 +68,74 @@
     "title": "Körpermaße",
     "unitSystem": "Maßeinheit"
   },
+  "colorProfile": {
+    "title": "Persönliche Farben",
+    "description": "Lies deinen Hautunterton und deine Tiefe aus einem Selfie und bevorzuge Farben, die dir stehen",
+    "empty": "Füge ein Selfie hinzu und die App liest deinen Hautunterton und deine Tiefe. Du kannst das Ergebnis jederzeit korrigieren.",
+    "selfie": "Selfie",
+    "selfieHint": "Frontal, gleichmäßiges Licht, kein Filter",
+    "hairColor": "Haarfarbe",
+    "analyze": "Selfie analysieren",
+    "analyzing": "Wird analysiert",
+    "detected": "Unterton: {undertone}, Tiefe: {depth}, Kontrast: {contrast}",
+    "confidence": "{percent}% Sicherheit",
+    "palette": "Schmeichelnde Farben",
+    "avoid": "Zu vermeidende Farben",
+    "season": "Jahreszeit",
+    "enabled": "In Outfit-Vorschlägen verwenden",
+    "save": "Speichern",
+    "saved": "Farbprofil gespeichert",
+    "removed": "Farbprofil entfernt",
+    "remove": "Entfernen",
+    "confirmRemove": "Farbprofil entfernen?",
+    "manualHint": "Die Fotoanalyse hängt vom Licht ab. Korrigiere alles, was falsch aussieht.",
+    "errors": {
+      "analyze": "Foto konnte nicht gelesen werden",
+      "save": "Farbprofil konnte nicht gespeichert werden",
+      "remove": "Farbprofil konnte nicht entfernt werden"
+    },
+    "undertones": {
+      "warm": "warm",
+      "cool": "kühl",
+      "neutral": "neutral"
+    },
+    "depths": {
+      "fair": "sehr hell",
+      "light": "hell",
+      "medium": "mittel",
+      "tan": "gebräunt",
+      "deep": "tief"
+    },
+    "contrasts": {
+      "low": "niedrig",
+      "medium": "mittel",
+      "high": "hoch"
+    },
+    "hairColors": {
+      "black": "Schwarz",
+      "dark_brown": "Dunkelbraun",
+      "brown": "Braun",
+      "light_brown": "Hellbraun",
+      "blonde": "Blond",
+      "red": "Rot",
+      "gray": "Grau",
+      "white": "Weiß"
+    },
+    "seasons": {
+      "light_spring": "Heller Frühling",
+      "warm_spring": "Warmer Frühling",
+      "clear_spring": "Klarer Frühling",
+      "light_summer": "Heller Sommer",
+      "cool_summer": "Kühler Sommer",
+      "soft_summer": "Sanfter Sommer",
+      "soft_autumn": "Sanfter Herbst",
+      "warm_autumn": "Warmer Herbst",
+      "deep_autumn": "Tiefer Herbst",
+      "deep_winter": "Tiefer Winter",
+      "cool_winter": "Kühler Winter",
+      "clear_winter": "Klarer Winter"
+    }
+  },
   "colors": {
     "colorsToAvoid": "Farben, die du vermeiden möchtest",
     "description": "Wähle Farben, die du liebst, und Farben, die in Empfehlungen vermieden werden sollen",

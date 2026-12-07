@@ -68,6 +68,74 @@
     "title": "Body Measurements",
     "unitSystem": "Unit System"
   },
+  "colorProfile": {
+    "title": "Personal Color",
+    "description": "Read your skin undertone and depth from a selfie, then prefer colors that flatter you",
+    "empty": "Add a selfie and the app reads your skin undertone and depth. You can correct the result any time.",
+    "selfie": "Selfie",
+    "selfieHint": "Front facing, even light, no filter",
+    "hairColor": "Hair color",
+    "analyze": "Analyze selfie",
+    "analyzing": "Analyzing",
+    "detected": "Undertone: {undertone}, depth: {depth}, contrast: {contrast}",
+    "confidence": "{percent}% confidence",
+    "palette": "Flattering colors",
+    "avoid": "Colors to avoid",
+    "season": "Season",
+    "enabled": "Use in outfit suggestions",
+    "save": "Save",
+    "saved": "Color profile saved",
+    "removed": "Color profile removed",
+    "remove": "Remove",
+    "confirmRemove": "Remove your color profile?",
+    "manualHint": "Photo reading depends on light, so correct anything that looks off.",
+    "errors": {
+      "analyze": "Could not read the photo",
+      "save": "Could not save the color profile",
+      "remove": "Could not remove the color profile"
+    },
+    "undertones": {
+      "warm": "warm",
+      "cool": "cool",
+      "neutral": "neutral"
+    },
+    "depths": {
+      "fair": "fair",
+      "light": "light",
+      "medium": "medium",
+      "tan": "tan",
+      "deep": "deep"
+    },
+    "contrasts": {
+      "low": "low",
+      "medium": "medium",
+      "high": "high"
+    },
+    "hairColors": {
+      "black": "Black",
+      "dark_brown": "Dark brown",
+      "brown": "Brown",
+      "light_brown": "Light brown",
+      "blonde": "Blonde",
+      "red": "Red",
+      "gray": "Gray",
+      "white": "White"
+    },
+    "seasons": {
+      "light_spring": "Light Spring",
+      "warm_spring": "Warm Spring",
+      "clear_spring": "Clear Spring",
+      "light_summer": "Light Summer",
+      "cool_summer": "Cool Summer",
+      "soft_summer": "Soft Summer",
+      "soft_autumn": "Soft Autumn",
+      "warm_autumn": "Warm Autumn",
+      "deep_autumn": "Deep Autumn",
+      "deep_winter": "Deep Winter",
+      "cool_winter": "Cool Winter",
+      "clear_winter": "Clear Winter"
+    }
+  },
   "colors": {
     "colorsToAvoid": "Colors to Avoid",
     "description": "Select colors you love and colors to avoid in recommendations",

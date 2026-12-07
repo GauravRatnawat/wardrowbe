@@ -68,6 +68,74 @@
     "title": "ボディ測定",
     "unitSystem": "単位系"
   },
+  "colorProfile": {
+    "title": "パーソナルカラー",
+    "description": "セルフィーから肌のアンダートーンと明度を読み取り、似合う色を優先します",
+    "empty": "セルフィーを追加すると、肌のアンダートーンと明度を読み取ります。結果はいつでも修正できます。",
+    "selfie": "セルフィー",
+    "selfieHint": "正面、均一な光、フィルターなし",
+    "hairColor": "髪色",
+    "analyze": "セルフィーを分析",
+    "analyzing": "分析中",
+    "detected": "アンダートーン：{undertone}、明度：{depth}、コントラスト：{contrast}",
+    "confidence": "信頼度 {percent}%",
+    "palette": "似合う色",
+    "avoid": "避けたい色",
+    "season": "シーズン",
+    "enabled": "コーデ提案に使う",
+    "save": "保存",
+    "saved": "カラープロフィールを保存しました",
+    "removed": "カラープロフィールを削除しました",
+    "remove": "削除",
+    "confirmRemove": "カラープロフィールを削除しますか？",
+    "manualHint": "写真の判定は光の影響を受けます。違うと思ったら修正してください。",
+    "errors": {
+      "analyze": "写真を読み取れませんでした",
+      "save": "カラープロフィールを保存できませんでした",
+      "remove": "カラープロフィールを削除できませんでした"
+    },
+    "undertones": {
+      "warm": "ウォーム",
+      "cool": "クール",
+      "neutral": "ニュートラル"
+    },
+    "depths": {
+      "fair": "とても明るい",
+      "light": "明るい",
+      "medium": "中間",
+      "tan": "小麦色",
+      "deep": "深い"
+    },
+    "contrasts": {
+      "low": "低い",
+      "medium": "中程度",
+      "high": "高い"
+    },
+    "hairColors": {
+      "black": "黒",
+      "dark_brown": "ダークブラウン",
+      "brown": "ブラウン",
+      "light_brown": "ライトブラウン",
+      "blonde": "ブロンド",
+      "red": "赤",
+      "gray": "グレー",
+      "white": "白"
+    },
+    "seasons": {
+      "light_spring": "ライトスプリング",
+      "warm_spring": "ウォームスプリング",
+      "clear_spring": "クリアスプリング",
+      "light_summer": "ライトサマー",
+      "cool_summer": "クールサマー",
+      "soft_summer": "ソフトサマー",
+      "soft_autumn": "ソフトオータム",
+      "warm_autumn": "ウォームオータム",
+      "deep_autumn": "ディープオータム",
+      "deep_winter": "ディープウィンター",
+      "cool_winter": "クールウィンター",
+      "clear_winter": "クリアウィンター"
+    }
+  },
   "colors": {
     "colorsToAvoid": "避けたい色",
     "description": "おすすめで好きな色と避けたい色を選択してください",

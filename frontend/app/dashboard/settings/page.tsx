@@ -30,6 +30,7 @@ import {
 } from '@/lib/location';
 import { translateCode, useDescribeError, type ErrorTranslator } from '@/lib/errors';
 import { Preferences, StyleProfile, AIEndpoint } from '@/lib/types';
+import { ColorProfileCard } from '@/components/color-profile-card';
 import { useClothingColors, useOccasionOptions } from '@/lib/hooks/use-translated-constants';
 import { toF, toCelsius } from '@/lib/temperature';
 import { PREFERENCE_DEFAULTS } from '@/lib/generated/preference-defaults';
@@ -756,6 +757,9 @@ export default function SettingsPage() {
             )}
           </CardContent>
         </Card>
+
+        {/* Personal Color */}
+        <ColorProfileCard />
 
         {/* Color Preferences */}
         <Card>

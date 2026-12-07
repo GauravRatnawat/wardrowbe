@@ -1,17 +1,26 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, File, Form, UploadFile, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.config import get_settings
 from app.database import DbSession
 from app.models.user import User
+from app.schemas.color_profile import (
+    ColorProfileEnvelope,
+    ColorProfileUpdate,
+)
 from app.schemas.user import DisplayName, Latitude, Longitude, PlaceName
+from app.services import color_analysis_service
+from app.services.image_service import ImageService
 from app.services.user_service import UserService
 from app.utils.auth import get_current_user
-from app.utils.errors import CodedHTTPException
+from app.utils.color_profile import public_profile
+from app.utils.errors import CodedHTTPException, http_error
 from app.utils.locale import SUPPORTED_LOCALES, is_supported_locale
 from app.utils.numbers import is_finite_number
 from app.utils.timezone import is_valid_timezone
+from app.utils.uploads import UploadTooLargeError, read_upload_within_limit
 
 router = APIRouter(prefix="/users/me", tags=["Users"])
 
@@ -151,3 +160,97 @@ async def complete_onboarding(
     await db.commit()
 
     return OnboardingCompleteResponse(onboarding_completed=True)
+
+
+def _color_profile_envelope(user: User) -> ColorProfileEnvelope:
+    profile = public_profile(user.color_profile)
+    return ColorProfileEnvelope(profile=profile)
+
+
+async def _read_image_or_413(image: UploadFile) -> bytes:
+    try:
+        return await read_upload_within_limit(image, get_settings().max_upload_size_mb)
+    except UploadTooLargeError as exc:
+        raise http_error(status.HTTP_413_CONTENT_TOO_LARGE, exc, "IMAGE_TOO_LARGE") from None
+
+
+@router.get("/color-profile", response_model=ColorProfileEnvelope)
+async def get_color_profile(
+    current_user: Annotated[User, Depends(get_current_user)],
+) -> ColorProfileEnvelope:
+    return _color_profile_envelope(current_user)
+
+
+@router.post("/color-profile/analyze", response_model=ColorProfileEnvelope)
+async def analyze_color_profile(
+    db: DbSession,
+    current_user: Annotated[User, Depends(get_current_user)],
+    image: UploadFile = File(...),
+    hair_color: str | None = Form(None),
+) -> ColorProfileEnvelope:
+    content = await _read_image_or_413(image)
+    content_type = image.content_type or "application/octet-stream"
+    if not ImageService().validate_image(content, content_type):
+        raise CodedHTTPException(
+            status.HTTP_400_BAD_REQUEST,
+            "INVALID_IMAGE",
+            "Invalid image file. Supported formats: JPEG, PNG, WebP, HEIC",
+        )
+
+    try:
+        profile = color_analysis_service.analyze_upload(content, image.filename, hair_color or None)
+    except color_analysis_service.FaceNotFoundError:
+        raise CodedHTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            "NO_FACE_DETECTED",
+            "No face found. Use a clear, front facing photo in even light.",
+        ) from None
+    except color_analysis_service.InvalidHairColorError as exc:
+        raise CodedHTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            "INVALID_HAIR_COLOR",
+            f"Unknown hair color: {exc}",
+        ) from None
+    except color_analysis_service.ColorAnalysisUnavailableError as exc:  # pragma: no cover
+        raise CodedHTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE, "COLOR_ANALYSIS_UNAVAILABLE", str(exc)
+        ) from None
+
+    current_user.color_profile = profile
+    await db.flush()
+    await db.refresh(current_user)
+    await db.commit()
+    return _color_profile_envelope(current_user)
+
+
+@router.patch("/color-profile", response_model=ColorProfileEnvelope)
+async def update_color_profile(
+    data: ColorProfileUpdate,
+    db: DbSession,
+    current_user: Annotated[User, Depends(get_current_user)],
+) -> ColorProfileEnvelope:
+    update = data.model_dump(exclude_unset=True)
+    if not update:
+        raise CodedHTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            "EMPTY_UPDATE",
+            "Send at least one field to update",
+        )
+
+    current_user.color_profile = color_analysis_service.manual_profile(
+        current_user.color_profile, **update
+    )
+    await db.flush()
+    await db.refresh(current_user)
+    await db.commit()
+    return _color_profile_envelope(current_user)
+
+
+@router.delete("/color-profile", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_color_profile(
+    db: DbSession,
+    current_user: Annotated[User, Depends(get_current_user)],
+) -> None:
+    current_user.color_profile = None
+    await db.flush()
+    await db.commit()

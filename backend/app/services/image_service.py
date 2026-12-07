@@ -87,6 +87,29 @@ class ImageTooLargeError(Coded, ValueError):
         )
 
 
+def open_bounded_upload(image_data: bytes, ext: str) -> Image.Image:
+    """Open an upload without ever allocating a full-resolution buffer for it.
+
+    Image.open parses only the header, and draft() picks a JPEG DCT scaling
+    factor, so both run before any pixel decode. draft never scales below the
+    requested box, so the variants generated afterwards are unaffected. It is
+    a no-op for formats that cannot scale during decode, which is why the
+    ceiling is checked on the post-draft size.
+    """
+    if ext in (".heic", ".heif"):
+        register_heif_opener()
+    image = Image.open(BytesIO(image_data))
+
+    image.draft("RGB", ORIGINAL.box)
+
+    pixels = image.size[0] * image.size[1]
+    limit_pixels = int(settings.max_image_megapixels * 1_000_000)
+    if pixels > limit_pixels:
+        raise ImageTooLargeError(pixels, limit_pixels)
+
+    return image
+
+
 class ImageService:
     def __init__(self, storage_path: str | None = None):
         self.storage_path = Path(storage_path or settings.storage_path)
@@ -109,27 +132,11 @@ class ImageService:
         return Image.open(BytesIO(image_data))
 
     def _open_bounded(self, image_data: bytes, ext: str) -> Image.Image:
-        """Open an upload without ever allocating a full-resolution buffer for it.
+        return open_bounded_upload(image_data, ext)
 
-        Image.open parses only the header, and draft() picks a JPEG DCT scaling
-        factor, so both run before any pixel decode. draft never scales below the
-        requested box, so the variants generated afterwards are unaffected. It is
-        a no-op for formats that cannot scale during decode, which is why the
-        ceiling is checked on the post-draft size.
-        """
-        if ext in (".heic", ".heif"):
-            image = self._convert_heic(image_data)
-        else:
-            image = Image.open(BytesIO(image_data))
-
-        image.draft("RGB", ORIGINAL.box)
-
-        pixels = image.size[0] * image.size[1]
-        limit_pixels = int(settings.max_image_megapixels * 1_000_000)
-        if pixels > limit_pixels:
-            raise ImageTooLargeError(pixels, limit_pixels)
-
-        return image
+    def open_upload(self, image_data: bytes, ext: str) -> Image.Image:
+        """Public door to the bounded decoder for callers outside the storage flow."""
+        return open_bounded_upload(image_data, ext)
 
     def encode_variant(self, image: Image.Image, variant: ImageVariant) -> bytes:
         image = _flatten_to_rgb(image.copy())

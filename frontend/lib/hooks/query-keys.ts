@@ -21,6 +21,7 @@ export const queryKeys = {
   authConfig: ['auth-config'] as const,
   authUser: ['auth-user'] as const,
   userProfile: ['user-profile'] as const,
+  colorProfile: ['color-profile'] as const,
   features: ['features'] as const,
   weather: ['weather'] as const,
   preferences: ['preferences'] as const,

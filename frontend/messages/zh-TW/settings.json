@@ -68,6 +68,74 @@
     "title": "身體測量",
     "unitSystem": "單位制"
   },
+  "colorProfile": {
+    "title": "個人色彩",
+    "description": "從自拍讀取你的皮膚底色和深淺，然後優先推薦顯氣色的顏色",
+    "empty": "新增一張自拍，應用程式會讀取你的皮膚底色和深淺。結果隨時可以修改。",
+    "selfie": "自拍",
+    "selfieHint": "正面、光線均勻、不用濾鏡",
+    "hairColor": "頭髮顏色",
+    "analyze": "分析自拍",
+    "analyzing": "分析中",
+    "detected": "底色：{undertone}，深淺：{depth}，對比度：{contrast}",
+    "confidence": "信賴度 {percent}%",
+    "palette": "顯氣色的顏色",
+    "avoid": "應避免的顏色",
+    "season": "季節",
+    "enabled": "用於穿搭推薦",
+    "save": "儲存",
+    "saved": "色彩檔案已儲存",
+    "removed": "色彩檔案已刪除",
+    "remove": "刪除",
+    "confirmRemove": "刪除你的色彩檔案？",
+    "manualHint": "照片判斷受光線影響，看起來不對就手動修改。",
+    "errors": {
+      "analyze": "無法讀取照片",
+      "save": "無法儲存色彩檔案",
+      "remove": "無法刪除色彩檔案"
+    },
+    "undertones": {
+      "warm": "暖",
+      "cool": "冷",
+      "neutral": "中性"
+    },
+    "depths": {
+      "fair": "很淺",
+      "light": "淺",
+      "medium": "中等",
+      "tan": "小麥",
+      "deep": "深"
+    },
+    "contrasts": {
+      "low": "低",
+      "medium": "中",
+      "high": "高"
+    },
+    "hairColors": {
+      "black": "黑色",
+      "dark_brown": "深棕色",
+      "brown": "棕色",
+      "light_brown": "淺棕色",
+      "blonde": "金色",
+      "red": "紅色",
+      "gray": "灰色",
+      "white": "白色"
+    },
+    "seasons": {
+      "light_spring": "淺春型",
+      "warm_spring": "暖春型",
+      "clear_spring": "淨春型",
+      "light_summer": "淺夏型",
+      "cool_summer": "冷夏型",
+      "soft_summer": "柔夏型",
+      "soft_autumn": "柔秋型",
+      "warm_autumn": "暖秋型",
+      "deep_autumn": "深秋型",
+      "deep_winter": "深冬型",
+      "cool_winter": "冷冬型",
+      "clear_winter": "淨冬型"
+    }
+  },
   "colors": {
     "colorsToAvoid": "避免的顏色",
     "description": "選擇你喜愛的顏色，以及推薦中要避免的顏色",

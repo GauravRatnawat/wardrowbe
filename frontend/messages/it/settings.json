@@ -68,6 +68,74 @@
     "title": "Misure del corpo",
     "unitSystem": "Sistema di unità"
   },
+  "colorProfile": {
+    "title": "Colori personali",
+    "description": "Leggi il sottotono e la profondità della pelle da un selfie, poi privilegia i colori che ti valorizzano",
+    "empty": "Aggiungi un selfie e l'app legge il sottotono e la profondità della pelle. Puoi correggere il risultato quando vuoi.",
+    "selfie": "Selfie",
+    "selfieHint": "Di fronte, luce uniforme, senza filtri",
+    "hairColor": "Colore dei capelli",
+    "analyze": "Analizza il selfie",
+    "analyzing": "Analisi in corso",
+    "detected": "Sottotono: {undertone}, profondità: {depth}, contrasto: {contrast}",
+    "confidence": "{percent}% di affidabilità",
+    "palette": "Colori che ti valorizzano",
+    "avoid": "Colori da evitare",
+    "season": "Stagione",
+    "enabled": "Usa nei suggerimenti",
+    "save": "Salva",
+    "saved": "Profilo colori salvato",
+    "removed": "Profilo colori rimosso",
+    "remove": "Rimuovi",
+    "confirmRemove": "Rimuovere il profilo colori?",
+    "manualHint": "La lettura dipende dalla luce. Correggi ciò che sembra sbagliato.",
+    "errors": {
+      "analyze": "Impossibile leggere la foto",
+      "save": "Impossibile salvare il profilo colori",
+      "remove": "Impossibile rimuovere il profilo colori"
+    },
+    "undertones": {
+      "warm": "caldo",
+      "cool": "freddo",
+      "neutral": "neutro"
+    },
+    "depths": {
+      "fair": "molto chiaro",
+      "light": "chiaro",
+      "medium": "medio",
+      "tan": "abbronzato",
+      "deep": "profondo"
+    },
+    "contrasts": {
+      "low": "basso",
+      "medium": "medio",
+      "high": "alto"
+    },
+    "hairColors": {
+      "black": "Nero",
+      "dark_brown": "Castano scuro",
+      "brown": "Castano",
+      "light_brown": "Castano chiaro",
+      "blonde": "Biondo",
+      "red": "Rosso",
+      "gray": "Grigio",
+      "white": "Bianco"
+    },
+    "seasons": {
+      "light_spring": "Primavera chiara",
+      "warm_spring": "Primavera calda",
+      "clear_spring": "Primavera limpida",
+      "light_summer": "Estate chiara",
+      "cool_summer": "Estate fredda",
+      "soft_summer": "Estate morbida",
+      "soft_autumn": "Autunno morbido",
+      "warm_autumn": "Autunno caldo",
+      "deep_autumn": "Autunno profondo",
+      "deep_winter": "Inverno profondo",
+      "cool_winter": "Inverno freddo",
+      "clear_winter": "Inverno limpido"
+    }
+  },
   "colors": {
     "colorsToAvoid": "Colori da evitare",
     "description": "Seleziona i colori che ami e quelli da evitare nei suggerimenti",

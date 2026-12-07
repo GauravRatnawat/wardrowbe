@@ -68,6 +68,74 @@
     "title": "Mensurations",
     "unitSystem": "Système d'unités"
   },
+  "colorProfile": {
+    "title": "Couleurs personnelles",
+    "description": "Lisez votre sous-ton et votre profondeur de peau sur un selfie, puis privilégiez les couleurs qui vous flattent",
+    "empty": "Ajoutez un selfie et l'appli lit votre sous-ton et votre profondeur de peau. Vous pouvez corriger le résultat à tout moment.",
+    "selfie": "Selfie",
+    "selfieHint": "De face, lumière uniforme, sans filtre",
+    "hairColor": "Couleur des cheveux",
+    "analyze": "Analyser le selfie",
+    "analyzing": "Analyse en cours",
+    "detected": "Sous-ton : {undertone}, profondeur : {depth}, contraste : {contrast}",
+    "confidence": "{percent} % de confiance",
+    "palette": "Couleurs flatteuses",
+    "avoid": "Couleurs à éviter",
+    "season": "Saison",
+    "enabled": "Utiliser dans les suggestions",
+    "save": "Enregistrer",
+    "saved": "Profil de couleurs enregistré",
+    "removed": "Profil de couleurs supprimé",
+    "remove": "Supprimer",
+    "confirmRemove": "Supprimer votre profil de couleurs ?",
+    "manualHint": "La lecture photo dépend de la lumière. Corrigez ce qui semble faux.",
+    "errors": {
+      "analyze": "Impossible de lire la photo",
+      "save": "Impossible d'enregistrer le profil de couleurs",
+      "remove": "Impossible de supprimer le profil de couleurs"
+    },
+    "undertones": {
+      "warm": "chaud",
+      "cool": "froid",
+      "neutral": "neutre"
+    },
+    "depths": {
+      "fair": "très clair",
+      "light": "clair",
+      "medium": "médium",
+      "tan": "hâlé",
+      "deep": "profond"
+    },
+    "contrasts": {
+      "low": "faible",
+      "medium": "moyen",
+      "high": "élevé"
+    },
+    "hairColors": {
+      "black": "Noir",
+      "dark_brown": "Brun foncé",
+      "brown": "Brun",
+      "light_brown": "Brun clair",
+      "blonde": "Blond",
+      "red": "Roux",
+      "gray": "Gris",
+      "white": "Blanc"
+    },
+    "seasons": {
+      "light_spring": "Printemps clair",
+      "warm_spring": "Printemps chaud",
+      "clear_spring": "Printemps vif",
+      "light_summer": "Été clair",
+      "cool_summer": "Été froid",
+      "soft_summer": "Été doux",
+      "soft_autumn": "Automne doux",
+      "warm_autumn": "Automne chaud",
+      "deep_autumn": "Automne profond",
+      "deep_winter": "Hiver profond",
+      "cool_winter": "Hiver froid",
+      "clear_winter": "Hiver vif"
+    }
+  },
   "colors": {
     "colorsToAvoid": "Couleurs à éviter",
     "description": "Sélectionnez les couleurs que vous aimez et celles à éviter dans les recommandations",

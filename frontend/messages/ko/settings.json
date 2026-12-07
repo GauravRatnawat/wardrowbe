@@ -68,6 +68,74 @@
     "title": "신체 치수",
     "unitSystem": "단위 시스템"
   },
+  "colorProfile": {
+    "title": "퍼스널 컬러",
+    "description": "셀피에서 피부 언더톤과 깊이를 읽고 잘 어울리는 색을 우선합니다",
+    "empty": "셀피를 추가하면 피부 언더톤과 깊이를 읽습니다. 결과는 언제든 수정할 수 있습니다.",
+    "selfie": "셀피",
+    "selfieHint": "정면, 고른 빛, 필터 없음",
+    "hairColor": "머리색",
+    "analyze": "셀피 분석",
+    "analyzing": "분석 중",
+    "detected": "언더톤: {undertone}, 깊이: {depth}, 대비: {contrast}",
+    "confidence": "신뢰도 {percent}%",
+    "palette": "잘 어울리는 색",
+    "avoid": "피해야 할 색",
+    "season": "시즌",
+    "enabled": "코디 추천에 사용",
+    "save": "저장",
+    "saved": "컬러 프로필을 저장했습니다",
+    "removed": "컬러 프로필을 삭제했습니다",
+    "remove": "삭제",
+    "confirmRemove": "컬러 프로필을 삭제할까요?",
+    "manualHint": "사진 판독은 빛에 따라 달라집니다. 이상하면 수정하세요.",
+    "errors": {
+      "analyze": "사진을 읽지 못했습니다",
+      "save": "컬러 프로필을 저장하지 못했습니다",
+      "remove": "컬러 프로필을 삭제하지 못했습니다"
+    },
+    "undertones": {
+      "warm": "웜",
+      "cool": "쿨",
+      "neutral": "뉴트럴"
+    },
+    "depths": {
+      "fair": "매우 밝음",
+      "light": "밝음",
+      "medium": "중간",
+      "tan": "태닝",
+      "deep": "깊음"
+    },
+    "contrasts": {
+      "low": "낮음",
+      "medium": "중간",
+      "high": "높음"
+    },
+    "hairColors": {
+      "black": "검정",
+      "dark_brown": "다크 브라운",
+      "brown": "브라운",
+      "light_brown": "라이트 브라운",
+      "blonde": "블론드",
+      "red": "빨강",
+      "gray": "회색",
+      "white": "흰색"
+    },
+    "seasons": {
+      "light_spring": "라이트 스프링",
+      "warm_spring": "웜 스프링",
+      "clear_spring": "클리어 스프링",
+      "light_summer": "라이트 서머",
+      "cool_summer": "쿨 서머",
+      "soft_summer": "소프트 서머",
+      "soft_autumn": "소프트 오텀",
+      "warm_autumn": "웜 오텀",
+      "deep_autumn": "딥 오텀",
+      "deep_winter": "딥 윈터",
+      "cool_winter": "쿨 윈터",
+      "clear_winter": "클리어 윈터"
+    }
+  },
   "colors": {
     "colorsToAvoid": "피하고 싶은 색상",
     "description": "추천에 반영할 좋아하는 색상과 피하고 싶은 색상을 선택하세요",

@@ -1,0 +1,302 @@
+{
+  "light_spring": {
+    "label": "Light Spring",
+    "undertone": "warm",
+    "depth": "light",
+    "contrast": "low",
+    "description": "Warm, light and clear. Fresh pastels with a sunny edge.",
+    "families": ["peach", "coral", "yellow", "aqua", "cream", "green", "blue", "pink"],
+    "avoid_families": ["black", "grey", "burgundy"],
+    "palette": [
+      { "name": "Peach", "hex": "#F9C6A5" },
+      { "name": "Coral", "hex": "#F58A72" },
+      { "name": "Butter Yellow", "hex": "#F7E39B" },
+      { "name": "Warm Mint", "hex": "#B7E3C2" },
+      { "name": "Light Aqua", "hex": "#A8DCD9" },
+      { "name": "Camel", "hex": "#E3C39B" },
+      { "name": "Ivory", "hex": "#FBF3E4" },
+      { "name": "Warm Pink", "hex": "#F2A9B8" }
+    ],
+    "avoid": [
+      { "name": "Pure Black", "hex": "#101010" },
+      { "name": "Cool Grey", "hex": "#9AA3AC" },
+      { "name": "Burgundy", "hex": "#5E1F33" },
+      { "name": "Icy Blue", "hex": "#CFE0EE" }
+    ]
+  },
+  "warm_spring": {
+    "label": "Warm Spring",
+    "undertone": "warm",
+    "depth": "medium",
+    "contrast": "medium",
+    "description": "Warm and bright. Golden, lively colors with clear saturation.",
+    "families": ["coral", "yellow", "green", "turquoise", "orange", "cream", "red", "brown"],
+    "avoid_families": ["grey", "black", "pink"],
+    "palette": [
+      { "name": "Tomato", "hex": "#E2583E" },
+      { "name": "Golden Yellow", "hex": "#F2B630" },
+      { "name": "Grass Green", "hex": "#7BB661" },
+      { "name": "Turquoise", "hex": "#2FB3AE" },
+      { "name": "Coral Pink", "hex": "#F47C6C" },
+      { "name": "Camel", "hex": "#C99A5B" },
+      { "name": "Cream", "hex": "#FFF1D0" },
+      { "name": "Warm Red", "hex": "#D6402F" }
+    ],
+    "avoid": [
+      { "name": "Dusty Mauve", "hex": "#A98BA8" },
+      { "name": "Cool Grey", "hex": "#9AA3AC" },
+      { "name": "Pure Black", "hex": "#101010" },
+      { "name": "Icy Pink", "hex": "#F2D9E4" }
+    ]
+  },
+  "clear_spring": {
+    "label": "Clear Spring",
+    "undertone": "warm",
+    "depth": "light",
+    "contrast": "high",
+    "description": "Warm, bright and sharp. High clarity colors with pop.",
+    "families": ["coral", "yellow", "green", "turquoise", "blue", "pink", "red", "cream"],
+    "avoid_families": ["grey", "brown", "burgundy"],
+    "palette": [
+      { "name": "Hot Coral", "hex": "#FF6B57" },
+      { "name": "Chrome Yellow", "hex": "#FFC300" },
+      { "name": "Emerald", "hex": "#0FA36B" },
+      { "name": "Turquoise", "hex": "#00B5C9" },
+      { "name": "Royal Blue", "hex": "#2C6BED" },
+      { "name": "Fuchsia", "hex": "#E8459B" },
+      { "name": "Ivory", "hex": "#FFF6E0" },
+      { "name": "Jade", "hex": "#14A085" }
+    ],
+    "avoid": [
+      { "name": "Dusty Rose", "hex": "#C7A3A8" },
+      { "name": "Taupe", "hex": "#A89888" },
+      { "name": "Charcoal", "hex": "#3A3A3E" },
+      { "name": "Mustard", "hex": "#C9A24A" }
+    ]
+  },
+  "light_summer": {
+    "label": "Light Summer",
+    "undertone": "cool",
+    "depth": "light",
+    "contrast": "low",
+    "description": "Cool, light and soft. Powder tones with low contrast.",
+    "families": ["blue", "lavender", "pink", "mint", "grey", "cream", "green"],
+    "avoid_families": ["orange", "brown", "black"],
+    "palette": [
+      { "name": "Powder Blue", "hex": "#B9D4E8" },
+      { "name": "Lavender", "hex": "#C9BCE8" },
+      { "name": "Rose", "hex": "#E8B4C8" },
+      { "name": "Mint", "hex": "#BFE3D6" },
+      { "name": "Soft Navy", "hex": "#6C86A8" },
+      { "name": "Dove Grey", "hex": "#C7CBD1" },
+      { "name": "Dusty Pink", "hex": "#D9A8B4" },
+      { "name": "Seafoam", "hex": "#9BD4C4" }
+    ],
+    "avoid": [
+      { "name": "Rust", "hex": "#A9502D" },
+      { "name": "Mustard", "hex": "#C9A24A" },
+      { "name": "Pure Black", "hex": "#101010" },
+      { "name": "Chocolate", "hex": "#4A2C1D" }
+    ]
+  },
+  "cool_summer": {
+    "label": "Cool Summer",
+    "undertone": "cool",
+    "depth": "medium",
+    "contrast": "medium",
+    "description": "Cool and muted. Soft blues, mauves and sea tones.",
+    "families": ["blue", "purple", "grey", "teal", "pink", "navy", "green"],
+    "avoid_families": ["orange", "yellow", "brown"],
+    "palette": [
+      { "name": "Dusty Blue", "hex": "#7C99B8" },
+      { "name": "Mauve", "hex": "#A98BA8" },
+      { "name": "Slate", "hex": "#6E7C8C" },
+      { "name": "Soft Teal", "hex": "#5E9C9C" },
+      { "name": "Rose Quartz", "hex": "#C99AA5" },
+      { "name": "Cool Grey", "hex": "#9AA3AC" },
+      { "name": "Navy", "hex": "#3D5A80" },
+      { "name": "Plum", "hex": "#7E5A78" }
+    ],
+    "avoid": [
+      { "name": "Pumpkin", "hex": "#D2691E" },
+      { "name": "Golden Ochre", "hex": "#C9932E" },
+      { "name": "Warm Brown", "hex": "#6F4B32" },
+      { "name": "Tomato", "hex": "#E2583E" }
+    ]
+  },
+  "soft_summer": {
+    "label": "Soft Summer",
+    "undertone": "cool",
+    "depth": "medium",
+    "contrast": "low",
+    "description": "Cool, soft and blended. Muted tones with grey undertone.",
+    "families": ["sage", "pink", "blue", "taupe", "purple", "grey", "teal"],
+    "avoid_families": ["orange", "yellow", "black", "red"],
+    "palette": [
+      { "name": "Sage", "hex": "#A8B5A0" },
+      { "name": "Dusty Rose", "hex": "#C7A3A8" },
+      { "name": "Grey Blue", "hex": "#8FA3B0" },
+      { "name": "Taupe", "hex": "#A89888" },
+      { "name": "Muted Plum", "hex": "#8A6C82" },
+      { "name": "Soft White", "hex": "#F0EDE8" },
+      { "name": "Charcoal", "hex": "#4A4E52" },
+      { "name": "Muted Teal", "hex": "#6E9A96" }
+    ],
+    "avoid": [
+      { "name": "Neon Orange", "hex": "#FF7A00" },
+      { "name": "Bright Yellow", "hex": "#FFD400" },
+      { "name": "Pure Black", "hex": "#101010" },
+      { "name": "True Red", "hex": "#C8102E" }
+    ]
+  },
+  "soft_autumn": {
+    "label": "Soft Autumn",
+    "undertone": "warm",
+    "depth": "medium",
+    "contrast": "low",
+    "description": "Warm and muted. Dusty earth tones with low contrast.",
+    "families": ["olive", "terracotta", "camel", "cream", "brown", "green", "rust"],
+    "avoid_families": ["pink", "blue", "grey", "black"],
+    "palette": [
+      { "name": "Mushroom", "hex": "#B5A18C" },
+      { "name": "Olive", "hex": "#8A8B5C" },
+      { "name": "Terracotta", "hex": "#C07A5A" },
+      { "name": "Camel", "hex": "#C2A076" },
+      { "name": "Warm Grey", "hex": "#A99C90" },
+      { "name": "Cream", "hex": "#F2E8D8" },
+      { "name": "Rust", "hex": "#A85B3C" },
+      { "name": "Sage", "hex": "#9BA985" }
+    ],
+    "avoid": [
+      { "name": "Icy Pink", "hex": "#F2D9E4" },
+      { "name": "Royal Blue", "hex": "#2C6BED" },
+      { "name": "Pure White", "hex": "#FFFFFF" },
+      { "name": "Pure Black", "hex": "#101010" }
+    ]
+  },
+  "warm_autumn": {
+    "label": "Warm Autumn",
+    "undertone": "warm",
+    "depth": "medium",
+    "contrast": "medium",
+    "description": "Warm and rich. Spice, forest and harvest colors.",
+    "families": ["rust", "ochre", "green", "teal", "brown", "cream", "olive", "red"],
+    "avoid_families": ["pink", "grey", "blue"],
+    "palette": [
+      { "name": "Rust", "hex": "#A9502D" },
+      { "name": "Golden Ochre", "hex": "#C9932E" },
+      { "name": "Forest Green", "hex": "#4F6B3A" },
+      { "name": "Teal", "hex": "#2E6E6A" },
+      { "name": "Warm Brown", "hex": "#6F4B32" },
+      { "name": "Cream", "hex": "#F5E9CF" },
+      { "name": "Pumpkin", "hex": "#D2691E" },
+      { "name": "Mustard", "hex": "#D4A017" }
+    ],
+    "avoid": [
+      { "name": "Icy Pink", "hex": "#F2D9E4" },
+      { "name": "Cool Grey", "hex": "#9AA3AC" },
+      { "name": "Powder Blue", "hex": "#B9D4E8" },
+      { "name": "Pure White", "hex": "#FFFFFF" }
+    ]
+  },
+  "deep_autumn": {
+    "label": "Deep Autumn",
+    "undertone": "warm",
+    "depth": "deep",
+    "contrast": "medium",
+    "description": "Warm, deep and rich. Dark spice and jewel tones.",
+    "families": ["brown", "burgundy", "olive", "teal", "rust", "gold", "cream", "green"],
+    "avoid_families": ["pink", "grey", "blue"],
+    "palette": [
+      { "name": "Chocolate", "hex": "#4A2C1D" },
+      { "name": "Burgundy", "hex": "#6B1F2A" },
+      { "name": "Deep Olive", "hex": "#4E5A2E" },
+      { "name": "Teal", "hex": "#1F4E4A" },
+      { "name": "Rust", "hex": "#9E4A24" },
+      { "name": "Gold", "hex": "#B9892E" },
+      { "name": "Cream", "hex": "#F0E2C8" },
+      { "name": "Forest", "hex": "#2F4628" }
+    ],
+    "avoid": [
+      { "name": "Icy Pink", "hex": "#F2D9E4" },
+      { "name": "Powder Blue", "hex": "#B9D4E8" },
+      { "name": "Silver", "hex": "#C0C6CC" },
+      { "name": "Pure White", "hex": "#FFFFFF" }
+    ]
+  },
+  "deep_winter": {
+    "label": "Deep Winter",
+    "undertone": "cool",
+    "depth": "deep",
+    "contrast": "high",
+    "description": "Cool, deep and sharp. Black, white and jewel colors.",
+    "families": ["black", "white", "red", "green", "blue", "pink", "navy", "grey"],
+    "avoid_families": ["orange", "brown", "yellow"],
+    "palette": [
+      { "name": "Black", "hex": "#141414" },
+      { "name": "Pure White", "hex": "#FFFFFF" },
+      { "name": "True Red", "hex": "#C8102E" },
+      { "name": "Emerald", "hex": "#0B6B4F" },
+      { "name": "Sapphire", "hex": "#123C7A" },
+      { "name": "Fuchsia", "hex": "#B0176B" },
+      { "name": "Pine", "hex": "#123B2E" },
+      { "name": "Charcoal", "hex": "#2E2E32" }
+    ],
+    "avoid": [
+      { "name": "Camel", "hex": "#C99A5B" },
+      { "name": "Pumpkin", "hex": "#D2691E" },
+      { "name": "Mustard", "hex": "#D4A017" },
+      { "name": "Terracotta", "hex": "#C07A5A" }
+    ]
+  },
+  "cool_winter": {
+    "label": "Cool Winter",
+    "undertone": "cool",
+    "depth": "deep",
+    "contrast": "medium",
+    "description": "Cool and deep. Navy, plum and icy contrast.",
+    "families": ["navy", "burgundy", "green", "blue", "pink", "grey", "white", "black"],
+    "avoid_families": ["orange", "yellow", "brown", "coral"],
+    "palette": [
+      { "name": "Navy", "hex": "#1B2A4A" },
+      { "name": "Burgundy", "hex": "#5E1F33" },
+      { "name": "Emerald", "hex": "#125E4A" },
+      { "name": "Royal Blue", "hex": "#274B9F" },
+      { "name": "Magenta", "hex": "#A61E5A" },
+      { "name": "Silver Grey", "hex": "#B9C0C8" },
+      { "name": "White", "hex": "#FFFFFF" },
+      { "name": "Icy Blue", "hex": "#CFE0EE" }
+    ],
+    "avoid": [
+      { "name": "Rust", "hex": "#A9502D" },
+      { "name": "Golden Ochre", "hex": "#C9932E" },
+      { "name": "Camel", "hex": "#C99A5B" },
+      { "name": "Coral", "hex": "#F58A72" }
+    ]
+  },
+  "clear_winter": {
+    "label": "Clear Winter",
+    "undertone": "cool",
+    "depth": "medium",
+    "contrast": "high",
+    "description": "Cool, bright and high contrast. Vivid jewel colors against black or white.",
+    "families": ["blue", "red", "green", "pink", "white", "black", "turquoise", "yellow"],
+    "avoid_families": ["brown", "olive", "orange", "beige"],
+    "palette": [
+      { "name": "Royal Blue", "hex": "#1F4ED8" },
+      { "name": "True Red", "hex": "#D81E2C" },
+      { "name": "Emerald", "hex": "#0F8F5F" },
+      { "name": "Hot Pink", "hex": "#E0218A" },
+      { "name": "Pure White", "hex": "#FFFFFF" },
+      { "name": "Black", "hex": "#101010" },
+      { "name": "Turquoise", "hex": "#00A8B5" },
+      { "name": "Lemon", "hex": "#F5E14B" }
+    ],
+    "avoid": [
+      { "name": "Taupe", "hex": "#A89888" },
+      { "name": "Olive", "hex": "#8A8B5C" },
+      { "name": "Terracotta", "hex": "#C07A5A" },
+      { "name": "Beige", "hex": "#DDD0C0" }
+    ]
+  }
+}
